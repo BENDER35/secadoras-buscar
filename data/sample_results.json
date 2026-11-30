@@ -1,0 +1,58 @@
+{
+  "query": "secadora",
+  "generated_at": "2026-01-01T00:00:00Z",
+  "note": "Datos de demostración. No son precios reales ni están actualizados.",
+  "results": [
+    {
+      "store": "Carrefour", "store_id": "carrefour-es", "country": "ES", "currency": "EUR",
+      "title": "Secadora de calor bomba 8 kg A+++", "price": 429.90,
+      "url": "https://www.carrefour.es/supermercado/demo/secadora-8kg", "rating": "4.5", "status": "ok"
+    },
+    {
+      "store": "Alcampo", "store_id": "alcampo-es", "country": "ES", "currency": "EUR",
+      "title": "Secadora condensación 7 kg", "price": 319.00,
+      "url": "https://www.alcampo.es/es/demo/secadora-7kg", "rating": "4.2", "status": "ok"
+    },
+    {
+      "store": "MediaMarkt", "store_id": "mediamarkt-es", "country": "ES", "currency": "EUR",
+      "title": "Secadora bomba de calor 9 kg WiFi", "price": 549.00,
+      "url": "https://www.mediamarkt.es/es/demo/secadora-9kg", "rating": "4.7", "status": "ok"
+    },
+    {
+      "store": "Amazon.es", "store_id": "amazon-es", "country": "ES", "currency": "EUR",
+      "title": "Secadora compacta 6 kg", "price": 289.99,
+      "url": "https://www.amazon.es/demo/secadora-compacta", "rating": "4.4", "status": "ok"
+    },
+    {
+      "store": "Walmart", "store_id": "walmart-us", "country": "US", "currency": "USD",
+      "title": "Electric Dryer, 7.4 cu. ft. Stackable", "price": 649.00,
+      "url": "https://www.walmart.com/demo/electric-dryer-74", "rating": "4.3", "status": "ok"
+    },
+    {
+      "store": "Best Buy", "store_id": "bestbuy-us", "country": "US", "currency": "USD",
+      "title": "Gas Dryer with Steam Cycle", "price": 899.99,
+      "url": "https://www.bestbuy.com/demo/gas-dryer-steam", "rating": "4.6", "status": "ok"
+    },
+    {
+      "store": "Target", "store_id": "target-us", "country": "US", "currency": "USD",
+      "title": "Portable Compact Dryer 4.0 cu. ft.", "price": 399.99,
+      "url": "https://www.target.com/demo/portable-dryer", "rating": "4.1", "status": "ok"
+    },
+    {
+      "store": "Currys", "store_id": "currys-uk", "country": "UK", "currency": "GBP",
+      "title": "Heat Pump Tumble Dryer, 9 kg", "price": 499.00,
+      "url": "https://www.currys.co.uk/demo/heat-pump-dryer-9kg", "rating": "4.6", "status": "ok"
+    },
+    {
+      "store": "Tesco", "store_id": "tesco-uk", "country": "UK", "currency": "GBP",
+      "title": "Condenser Tumble Dryer 7 kg", "price": 279.00,
+      "url": "https://www.tesco.com/demo/condenser-dryer-7kg", "rating": "4.0", "status": "ok"
+    },
+    {
+      "store": "Argos", "store_id": "argos-uk", "country": "UK", "currency": "GBP",
+      "title": "8 kg Vented Tumble Dryer", "price": 249.99,
+      "url": "https://www.argos.co.uk/demo/vented-dryer-8kg", "rating": "4.2", "status": "ok"
+    }
+  ],
+  "statuses": []
+}

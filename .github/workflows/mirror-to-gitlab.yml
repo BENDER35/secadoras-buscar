@@ -1,0 +1,56 @@
+name: Mirror a GitLab
+
+# GitHub es el repositorio canonico. Cada push a main (o tag/release) se
+# reenvia a GitLab. No se usa --mirror: asi no se boron commits creados en
+# GitLab antes de que la sincronizacion inversa los haya reenviado.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout completo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar remote de GitLab
+        env:
+          GITLAB_REPO: https://gitlab.com/BENDER_5000/secadoras-buscar.git
+        run: |
+          git config --global user.name "Mirror Bot"
+          git config --global user.email "mirror-bot@users.noreply.github.com"
+          git remote add glab "$GITLAB_REPO" || git remote set-url glab "$GITLAB_REPO"
+
+      - name: Enviar main y tags a GitLab
+        env:
+          GITLAB_TOKEN: ${{ secrets.GITLAB_MIRROR_TOKEN }}
+        run: |
+          set -euo pipefail
+          askpass="$(mktemp)"
+          cat > "$askpass" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' 'oauth2' ;;
+            *) printf '%s\n' "$GITLAB_TOKEN" ;;
+          esac
+          EOF
+          chmod 700 "$askpass"
+          export GIT_ASKPASS="$askpass"
+          export GIT_TERMINAL_PROMPT=0
+          git remote set-url glab https://gitlab.com/BENDER_5000/secadoras-buscar.git
+          echo "Enviando refs/heads/main..."
+          git push glab HEAD:refs/heads/main
+          echo "Enviando tags..."
+          git push glab --tags
+          rm -f "$askpass"

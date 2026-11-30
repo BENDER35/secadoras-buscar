@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "defaults": {
+    "query": "secadora",
+    "queries_by_country": {
+      "ES": "secadora",
+      "US": "electric dryer",
+      "UK": "tumble dryer"
+    },
+    "timeout_seconds": 12.0,
+    "delay_seconds": 1.5,
+    "respect_robots": true,
+    "user_agent": "SecadorasBuscar/0.1 (+https://github.com/BENDER35/secadoras-buscar; uso personal, sin elusion de bloqueos)",
+    "max_results_per_store": 20,
+    "max_html_bytes": 3000000,
+    "selectors": {
+      "product": "article, li[data-testid], div[data-testid*='product'], .product, .product-tile, .search-result, [class*='product-card']",
+      "title": "h2, h3, a[title], [class*='title'], [class*='name']",
+      "price": "[class*='price'], [data-testid*='price'], [class*='amount'], [class*='cost']",
+      "link": "a[href]",
+      "rating": "[class*='rating'], [class*='review'], [aria-label*='star']",
+      "image": "img[src], img[data-src]"
+    }
+  },
+  "stores": [
+    {
+      "id": "carrefour-es", "name": "Carrefour", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.carrefour.es", "search_url": "https://www.carrefour.es/supermercado/?q={query}",
+      "enabled": true, "requires_js": false, "notes": "Hipermercado. Los selectores pueden cambiar; ajusta en stores.json."
+    },
+    {
+      "id": "alcampo-es", "name": "Alcampo", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.alcampo.es", "search_url": "https://www.alcampo.es/es/buscar?query={query}",
+      "enabled": true, "requires_js": false, "notes": "Hipermercado."
+    },
+    {
+      "id": "eroski-es", "name": "Eroski", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.eroski.es", "search_url": "https://www.eroski.es/es/buscar/?q={query}",
+      "enabled": true, "requires_js": false, "notes": "Supermercado/hipermercado."
+    },
+    {
+      "id": "mediamarkt-es", "name": "MediaMarkt", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.mediamarkt.es", "search_url": "https://www.mediamarkt.es/es/search.html?query={query}",
+      "enabled": true, "requires_js": false, "notes": "Gran superficie de electrónica."
+    },
+    {
+      "id": "elcorteingles-es", "name": "El Corte Inglés", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.elcorteingles.es", "search_url": "https://www.elcorteingles.es/buscar/?q={query}",
+      "enabled": true, "requires_js": true, "notes": "Puede pedir JavaScript; se informará del estado, nunca se elude."
+    },
+    {
+      "id": "pccomponentes-es", "name": "PCComponentes", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.pccomponentes.com", "search_url": "https://www.pccomponentes.com/buscar/?query={query}",
+      "enabled": true, "requires_js": false, "notes": "Tienda online."
+    },
+    {
+      "id": "amazon-es", "name": "Amazon.es", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.amazon.es", "search_url": "https://www.amazon.es/s?k={query}",
+      "enabled": true, "requires_js": false, "notes": "Puede mostrar CAPTCHA; el adaptador lo detecta y lo reporta."
+    },
+    {
+      "id": "fnac-es", "name": "Fnac", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.fnac.es", "search_url": "https://www.fnac.es/Resultados/Resultados.aspx?txQuery={query}",
+      "enabled": true, "requires_js": false, "notes": "Tienda y gran superficie cultural/tecnológica."
+    },
+    {
+      "id": "lidl-es", "name": "Lidl", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.lidl.es", "search_url": "https://www.lidl.es/es/buscar.htm?query={query}",
+      "enabled": true, "requires_js": true, "notes": "Catálogo muy dependiente de JS; a menudo sin resultados analizables."
+    },
+    {
+      "id": "aldi-es", "name": "Aldi", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.aldi.es", "search_url": "https://www.aldi.es/buscar.html?query={query}",
+      "enabled": true, "requires_js": true, "notes": "Catálogo muy dependiente de JS."
+    },
+    {
+      "id": "dia-es", "name": "Dia", "country": "ES", "currency": "EUR", "price_locale": "es",
+      "url": "https://www.dia.es", "search_url": "https://www.dia.es/buscar?query={query}",
+      "enabled": true, "requires_js": true, "notes": "Supermercado; puede noindexar la búsqueda."
+    },
+    {
+      "id": "walmart-us", "name": "Walmart", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.walmart.com", "search_url": "https://www.walmart.com/search?q={query}",
+      "enabled": true, "requires_js": true, "notes": "Supermercado/hipermercado (Supercenter). Bloquea bots con frecuencia."
+    },
+    {
+      "id": "target-us", "name": "Target", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.target.com", "search_url": "https://www.target.com/s?searchTerm={query}",
+      "enabled": true, "requires_js": true, "notes": "Gran superficie. Puede requerir JS."
+    },
+    {
+      "id": "bestbuy-us", "name": "Best Buy", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.bestbuy.com", "search_url": "https://www.bestbuy.com/site/searchpage.jsp?st={query}",
+      "enabled": true, "requires_js": false, "notes": "Gran superficie de electrónica."
+    },
+    {
+      "id": "amazon-us", "name": "Amazon.com", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.amazon.com", "search_url": "https://www.amazon.com/s?k={query}",
+      "enabled": true, "requires_js": false, "notes": "Puede mostrar CAPTCHA; se reporta sin eludirlo."
+    },
+    {
+      "id": "homedepot-us", "name": "Home Depot", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.homedepot.com", "search_url": "https://www.homedepot.com/s/{query}",
+      "enabled": true, "requires_js": true, "notes": "Gran superficie de bricolaje."
+    },
+    {
+      "id": "lowes-us", "name": "Lowe's", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.lowes.com", "search_url": "https://www.lowes.com/search?searchTerm={query}",
+      "enabled": true, "requires_js": true, "notes": "Gran superficie de bricolaje."
+    },
+    {
+      "id": "kroger-us", "name": "Kroger", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.kroger.com", "search_url": "https://www.kroger.com/search?query={query}",
+      "enabled": true, "requires_js": true, "notes": "Supermercado. Cobertura de electrodomésticos limitada."
+    },
+    {
+      "id": "costco-us", "name": "Costco", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.costco.com", "search_url": "https://www.costco.com/CatalogSearch?dept=All&keyword={query}",
+      "enabled": true, "requires_js": true, "notes": "Puede exigir sesión de socio; se informa del estado."
+    },
+    {
+      "id": "samsclub-us", "name": "Sam's Club", "country": "US", "currency": "USD", "price_locale": "en",
+      "url": "https://www.samsclub.com", "search_url": "https://www.samsclub.com/s/{query}",
+      "enabled": true, "requires_js": true, "notes": "Puede exigir sesión de socio."
+    },
+    {
+      "id": "amazon-uk", "name": "Amazon.co.uk", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.amazon.co.uk", "search_url": "https://www.amazon.co.uk/s?k={query}",
+      "enabled": true, "requires_js": false, "notes": "Puede mostrar CAPTCHA; se reporta sin eludirlo."
+    },
+    {
+      "id": "tesco-uk", "name": "Tesco", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.tesco.com", "search_url": "https://www.tesco.com/groceries/en-GB/search?query={query}",
+      "enabled": true, "requires_js": true, "notes": "Supermercado/hipermercado."
+    },
+    {
+      "id": "sainsburys-uk", "name": "Sainsbury's", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.sainsburys.co.uk", "search_url": "https://www.sainsburys.co.uk/gol-ui/SearchResults/{query}",
+      "enabled": true, "requires_js": true, "notes": "Supermercado/hipermercado."
+    },
+    {
+      "id": "asda-uk", "name": "Asda", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.asda.com", "search_url": "https://www.asda.com/groceries/search?q={query}",
+      "enabled": true, "requires_js": true, "notes": "Supermercado/hipermercado."
+    },
+    {
+      "id": "currys-uk", "name": "Currys", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.currys.co.uk", "search_url": "https://www.currys.co.uk/search?q={query}",
+      "enabled": true, "requires_js": false, "notes": "Gran superficie de electrónica."
+    },
+    {
+      "id": "argos-uk", "name": "Argos", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.argos.co.uk", "search_url": "https://www.argos.co.uk/search/{query}/",
+      "enabled": true, "requires_js": true, "notes": "Gran superficie."
+    },
+    {
+      "id": "johnlewis-uk", "name": "John Lewis", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.johnlewis.com", "search_url": "https://www.johnlewis.com/search?search-term={query}",
+      "enabled": true, "requires_js": true, "notes": "Grandes almacenes."
+    },
+    {
+      "id": "aldi-uk", "name": "Aldi UK", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.aldi.co.uk", "search_url": "https://www.aldi.co.uk/search?query={query}",
+      "enabled": true, "requires_js": true, "notes": "Catálogo dependiente de JS."
+    },
+    {
+      "id": "lidl-uk", "name": "Lidl UK", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.lidl.co.uk", "search_url": "https://www.lidl.co.uk/c/search.htm?query={query}",
+      "enabled": true, "requires_js": true, "notes": "Catálogo dependiente de JS."
+    },
+    {
+      "id": "waitrose-uk", "name": "Waitrose", "country": "UK", "currency": "GBP", "price_locale": "en",
+      "url": "https://www.waitrose.com", "search_url": "https://www.waitrose.com/ecom/search?q={query}",
+      "enabled": true, "requires_js": true, "notes": "Supermercado. Cobertura limitada."
+    }
+  ]
+}

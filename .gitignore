@@ -1,0 +1,24 @@
+# Compilacion / publicacion
+bin/
+obj/
+.release-stage/
+dist/
+*.dll
+*.exe
+*.pdb
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Resultados locales
+resultados.json
+resultados.csv
+*.log
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
