@@ -13,7 +13,7 @@ GitLab  ────────────────────────
 ```
 
 - **GitHub es la fuente de verdad.** El workflow envía `refs/heads/main` y los tags a GitLab. No usa `--mirror` para no borrar commits pendientes de reenviar.
-- **GitLab → GitHub se hace de forma controlada.** La pipeline se ejecuta cada hora o a mano (`web`/`schedule`), nunca en cada push del mirror; así no hay bucles.
+- **GitLab → GitHub se hace de forma controlada.** La pipeline se ejecuta cada hora o a mano (`web`, `api` o `schedule`), nunca en cada push del mirror; así no hay bucles.
 - `reverse_sync.sh` compara `origin/main` (GitLab) con `github/main`:
   - solo hay commits en GitLab → los envía a GitHub (fast-forward);
   - solo hay commits en GitHub → repara el mirror en GitLab;
