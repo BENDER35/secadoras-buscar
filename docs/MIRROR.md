@@ -31,7 +31,7 @@ No se guardan tokens en el repositorio.
 Configuración inicial (los valores se leen de las sesiones ya autenticadas de `gh` y `glab`, sin imprimirlos):
 
 ```bash
-glab config get token | gh secret set GITLAB_MIRROR_TOKEN -R BENDER35/secadoras-buscar
+glab config get token --host gitlab.com | gh secret set GITLAB_MIRROR_TOKEN -R BENDER35/secadoras-buscar
 gh auth token          | glab variable set GH_MIRROR_TOKEN -m -R BENDER_5000/secadoras-buscar
 ```
 
